@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: scheduler-audit
+    runtime: python
+    plan: starter
+    buildCommand: |
+      pip install -r backend/requirements.txt
+      cd frontend
+      npm install
+      npm run build
+      cd ..
+    startCommand: |
+      uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
